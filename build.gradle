@@ -29,6 +29,11 @@ archivesBaseName = 'aprandomizer-MC1.19.4'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
+// Sources hold § colour codes; javac on Windows defaults to cp1252 and turns them into Â§.
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
 println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ') Arch: ' + System.getProperty('os.arch'))
 minecraft {
     // The mappings can be changed at any time, and must be in the following format.

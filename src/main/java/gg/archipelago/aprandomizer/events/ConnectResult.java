@@ -40,6 +40,8 @@ public class ConnectResult {
             client.slotData = event.getSlotData(SlotData.class);
 
             APRandomizer.getLayerManager().setCheckedLayers(client.getLocationManager().getCheckedLocations());
+            // Layers checked while this server was offline still have their blocks.
+            APRandomizer.getLayerManager().clearLayersFromServer(client.getLocationManager().getCheckedLocations());
 
             //give our item manager the list of received items to give to players as they log in.
             APRandomizer.getItemManager().setReceivedItems(client.getItemManager().getReceivedItemIDs());

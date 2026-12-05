@@ -2,6 +2,7 @@ package gg.archipelago.aprandomizer;
 
 import gg.archipelago.aprandomizer.common.Utils.Utils;
 import gg.archipelago.aprandomizer.events.AttemptedConnection;
+import gg.archipelago.aprandomizer.events.CheckedLocations;
 import gg.archipelago.aprandomizer.events.ConnectResult;
 import gg.archipelago.aprandomizer.events.PrintJson;
 import gg.archipelago.aprandomizer.events.LocationInfo;
@@ -36,6 +37,7 @@ public class APClient extends Client {
         this.getEventManager().registerListener(new ReceiveItem());
         this.getEventManager().registerListener(new PrintJson(this));
         this.getEventManager().registerListener(new LocationInfo());
+        this.getEventManager().registerListener(new CheckedLocations());
     }
 
     public SlotData getSlotData() {
