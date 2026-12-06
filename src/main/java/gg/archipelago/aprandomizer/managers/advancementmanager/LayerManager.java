@@ -1,6 +1,7 @@
 package gg.archipelago.aprandomizer.managers.advancementmanager;
 
 import gg.archipelago.aprandomizer.APRandomizer;
+import gg.archipelago.aprandomizer.APStorage.APMCData;
 import gg.archipelago.aprandomizer.capability.data.WorldData;
 import gg.archipelago.aprandomizer.common.Utils.Utils;
 import gg.archipelago.aprandomizer.managers.FossilManager;
@@ -115,6 +116,7 @@ public class LayerManager {
             int removed = 0;
             int fossils = 0;
             int shopSlots = 0;
+            boolean clearLayers = isRemoteClearEnabled();
 
             for (long id : ids) {
                 if (id >= ITEM_SHOP_START_ID && id < ITEM_SHOP_START_ID + ITEM_SHOP_COUNT) {
@@ -125,6 +127,7 @@ public class LayerManager {
                     }
                     continue;
                 }
+                if (!clearLayers) continue;
                 long key = id - START_INDEX;
                 if (key < 0 || key >= (long) chunkCount * 192) continue;
 
@@ -162,6 +165,15 @@ public class LayerManager {
             }
             APRandomizer.getGoalManager().updateGoal(true);
         });
+    }
+
+    public static boolean isRemoteClearEnabled() {
+        WorldData worldData = APRandomizer.worldData;
+        if (worldData != null && worldData.getClearRemoteLayersOverride() != null) {
+            return worldData.getClearRemoteLayersOverride();
+        }
+        APMCData apmc = APRandomizer.getApmcData();
+        return apmc == null || apmc.clear_remotely_checked_layers;
     }
 
     // Credits a fossil about to be erased, since the orphan check only sees fossils near players.

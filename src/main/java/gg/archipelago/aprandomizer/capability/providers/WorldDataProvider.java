@@ -148,6 +148,9 @@ public class WorldDataProvider implements ICapabilitySerializable<Tag> {
 
         nbt.putInt("shopTierUnlocked", worldData.getShopTierUnlocked());
         nbt.putBoolean("goalCompleted", worldData.isGoalCompleted());
+        if (worldData.getClearRemoteLayersOverride() != null) {
+            nbt.putBoolean("clearRemoteLayers", worldData.getClearRemoteLayersOverride());
+        }
 
         return nbt;
     }
@@ -291,6 +294,10 @@ public class WorldDataProvider implements ICapabilitySerializable<Tag> {
             // Deserialize goal completed
             if (read.contains("goalCompleted")) {
                 worldData.setGoalCompleted(read.getBoolean("goalCompleted"));
+            }
+
+            if (read.contains("clearRemoteLayers")) {
+                worldData.setClearRemoteLayersOverride(read.getBoolean("clearRemoteLayers"));
             }
 
             // Deserialize shop item players

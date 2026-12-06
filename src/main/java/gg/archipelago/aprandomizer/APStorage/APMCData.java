@@ -29,6 +29,10 @@ public class APMCData {
     @SerializedName("progressive_chunks")
     public boolean progressive_chunks = false;
 
+    // Missing from seeds generated before the option existed, so it keeps the default.
+    @SerializedName("clear_remotely_checked_layers")
+    public boolean clear_remotely_checked_layers = true;
+
     public State state = State.VALID;
 
     public enum State {
