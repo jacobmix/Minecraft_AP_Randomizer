@@ -77,6 +77,7 @@ class MinecraftDigWorld(World):
             'race': self.multiworld.is_race,
             'chunk_count': self.options.chunk_count.value,
             'progressive_chunks': bool(self.options.progressive_chunks.value),
+            'clear_remotely_checked_layers': bool(self.options.clear_remotely_checked_layers.value),
         }
 
     def create_item(self, name: str) -> Item:

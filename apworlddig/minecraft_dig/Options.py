@@ -1,4 +1,4 @@
-from Options import Range, Toggle, PerGameCommonOptions
+from Options import Range, Toggle, DefaultOnToggle, PerGameCommonOptions
 from dataclasses import dataclass
 
 
@@ -17,6 +17,13 @@ class ProgressiveChunks(Toggle):
     Requires Chunk Count > 1 to have any effect."""
     display_name = "Progressive Chunks"
     default = 1
+
+
+class ClearRemotelyCheckedLayers(DefaultOnToggle):
+    """If enabled, layers whose location is checked from outside the game (release, collect,
+    /send_location) are emptied in the world, and the fossils they held are added to your balance.
+    Can be changed in game with /remotelayers on, off or default."""
+    display_name = "Clear Remotely Checked Layers"
 
 
 # Trap weight options - set to 0 to disable a trap
@@ -153,6 +160,7 @@ class IncreasedGravityWeight(Range):
 class MinecraftDigOptions(PerGameCommonOptions):
     chunk_count: ChunkCount
     progressive_chunks: ProgressiveChunks
+    clear_remotely_checked_layers: ClearRemotelyCheckedLayers
     # Trap weights
     bee_trap_weight: BeeTrapWeight
     creeper_trap_weight: CreeperTrapWeight
