@@ -355,4 +355,15 @@ public class WorldData {
     public void setGoalCompleted(boolean completed) {
         this.goalCompleted = completed;
     }
+
+    // Null follows the seed option, otherwise set by /remotelayers.
+    private Boolean clearRemoteLayersOverride = null;
+
+    public Boolean getClearRemoteLayersOverride() {
+        return clearRemoteLayersOverride;
+    }
+
+    public void setClearRemoteLayersOverride(Boolean value) {
+        this.clearRemoteLayersOverride = value;
+    }
 }
